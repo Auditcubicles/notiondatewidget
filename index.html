@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Header Widget</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-color: #121316;
+      --card-bg: rgba(255, 255, 255, 0.03);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #a78bfa;         /* Soft aesthetic purple */
+      --accent-glow: rgba(167, 139, 250, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 28px 32px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient background glow */
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at center, var(--accent-glow) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .greeting {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .time-display {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin: 12px 0 10px;
+    }
+
+    .time-display .ampm {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-left: 4px;
+      letter-spacing: 0;
+    }
+
+    .date-display {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="content">
+      <div class="greeting">
+        <span id="greeting-icon">☀️</span>
+        <span id="greeting-text">Good Morning</span>
+      </div>
+
+      <div class="time-display">
+        <span id="time">00:00:00</span>
+        <span class="ampm" id="ampm">AM</span>
+      </div>
+
+      <div class="date-display" id="date">Monday, Jan 1, 2026</div>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+
+      // Greeting based on time of day
+      let greeting = 'Good Morning';
+      let icon = '🌅';
+
+      if (hours >= 12 && hours < 17) {
+        greeting = 'Good Afternoon';
+        icon = '☀️';
+      } else if (hours >= 17 && hours < 22) {
+        greeting = 'Good Evening';
+        icon = '🌙';
+      } else if (hours >= 22 || hours < 5) {
+        greeting = 'Night Owl Mode';
+        icon = '✨';
+      }
+
+      // Convert 24-hour to 12-hour format
+      hours = hours % 12;
+      hours = hours ? hours : 12; // Hour '0' becomes '12'
+      const formattedHours = String(hours).padStart(2, '0');
+
+      // Update Time elements
+      document.getElementById('greeting-text').innerText = greeting;
+      document.getElementById('greeting-icon').innerText = icon;
+      document.getElementById('time').innerText = `${formattedHours}:${minutes}:${seconds}`;
+      document.getElementById('ampm').innerText = ampm;
+
+      // Update Date element
+      const options = { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' };
+      document.getElementById('date').innerText = now.toLocaleDateString('en-US', options);
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+
+</body>
+</html>
